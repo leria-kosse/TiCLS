@@ -15,8 +15,8 @@ _PREDEFINED_SPLITS_PIC = {
 metadata_pic = {
     "thing_classes": ["person"]
 }
-data_root = Path('YOUR_ROOT_IMG_PATH')
-token_json_dir = Path('YOUR_ROOT_ANNOTATION_PATH')
+data_root = Path('/home/kosseval/sticls/datasets')
+token_json_dir = Path('home/kosseval/sticls/datasets/annotations')
 
 _PREDEFINED_SPLITS_TEXT = {
     # datasets with bezier annotations
