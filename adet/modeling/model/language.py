@@ -4,8 +4,8 @@ import torch.nn.functional as F
 import torch.nn as nn
 from transformers.models.bart.modeling_bart import BartDecoder
 
-init_BART_dec_path = 'PLM_PATH/bart_decoder_lm_head.pt'
-init_BART_path = 'PLM_PATH/checkpoint/'
+init_BART_dec_path = '/home/kosseval/sticls/plm_weights/bart_decoder_lm_head.pt'
+init_BART_path = '/home/kosseval/sticls/plm_weights/checkpoint/'
 
 ckpt_BART = ''
 class DecoderWithLMHead(nn.Module):
