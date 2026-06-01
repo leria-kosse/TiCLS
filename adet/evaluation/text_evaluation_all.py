@@ -57,6 +57,7 @@ class TextEvaluator():
         self.submit = False
         # use dataset_name to decide eval_gt_path
         self.lexicon_type = cfg.TEST.LEXICON_TYPE
+        self.edit_th_default = cfg.TEST.EDIT_DISTANCE_THRESHOLD
         # use dataset_name to decide eval_gt_path
         if "totaltext" in dataset_name:
             self._text_eval_gt_path = "datasets/gt_totaltext.zip"
@@ -389,13 +390,13 @@ class TextEvaluator():
                         # edit_th = 0.3
                         # match_dist = float(match_dist/len(match_word))
                         # print(match_dist,edit_th,'match_dist,edit_th')
-                        edit_th = 3.5 
+                        edit_th = 3.5
                         # print(match_dist,edit_th,'match_dist,edit_th')
-                    else:    
-                        edit_th = 1.5
-                    
+                    else:
+                        edit_th = self.edit_th_default
+
                     # if match_dist < 3.5 :
-                    if match_dist < 10000:
+                    if match_dist < edit_th:
                         rec_full = match_word
                         if "ctw1500" in self.dataset_name:
                             coord_str = ",".join(f"{float(x)},{float(y)}" for x, y in pts)

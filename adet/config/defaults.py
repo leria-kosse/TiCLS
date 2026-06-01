@@ -115,3 +115,4 @@ _C.SOLVER.DDP_FIND_UNUSED_PARAMETERS = False
 # 1 - Generic, 2 - Weak, 3 - Strong (for icdar2015)
 # 1 - Full lexicon (for totaltext)
 _C.TEST.LEXICON_TYPE = 1
+_C.TEST.EDIT_DISTANCE_THRESHOLD = 1.5
