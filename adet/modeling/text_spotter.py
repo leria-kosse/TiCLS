@@ -243,10 +243,10 @@ class TransformerPureDetector(nn.Module):
 
             return processed_results
 
-    def run_inference_w_BART(self, model, vis_embeds, max_len=27, beam_size = 3):
+    def run_inference_w_BART(self, model, vis_embeds, max_len=27):
         prev_training = model.training
         model.eval()
-        final_ids = []
+        final_logits = []
         num_inst = vis_embeds.size(0)
         pad_token_id = model.config.pad_token_id
         bos_token_id = model.config.decoder_start_token_id
@@ -255,61 +255,41 @@ class TransformerPureDetector(nn.Module):
         for i in range(num_inst):
             encoder_hidden = vis_embeds[i].unsqueeze(0)  # [1, L, D]
             generated = torch.full((1, 1), bos_token_id, dtype=torch.long, device=vis_embeds.device)
-            logits = model(input_ids=generated, encoder_hidden_states=encoder_hidden)
-            log_probs = F.log_softmax(logits[:, -1, :], dim=-1)
 
-            vocab_size = log_probs.size(-1)
+            instance_logits = []
 
-            #getting top beam_size characters and building a grid of character sequences
-            topk_scores, topk_ids = log_probs.topk(beam_size, dim=-1) 
-            generated = torch.cat([generated.expand(beam_size, 1), 
-                                   topk_ids.view(beam_size, 1)], dim = 1)
-            beam_scores = topk_scores.view(beam_size) 
+            for _ in range(max_len):
+                logits = model(
+                    input_ids=generated,
+                    encoder_hidden_states=encoder_hidden,
+                    attention_mask=None,  # or real attn_mask if needed
+                )  # [1, T, vocab]
 
-            encoder_hidden_beam = encoder_hidden.expand(beam_size, -1, -1)
+                next_token_logits = logits[:, -1, :]       # [1, vocab]
+                next_token = torch.argmax(next_token_logits, dim=-1, keepdim=True)  # [1, 1]
 
-            for _ in range(max_len - 1):
-                if (generated[:, -1] == eos_token_id).all():
+                generated = torch.cat([generated, next_token], dim=1)
+                instance_logits = logits
+
+                if next_token.item() == eos_token_id:
                     break
 
-                logits = model(input_ids=generated, encoder_hidden_states=encoder_hidden_beam)
-                next_log_probs = F.log_softmax(logits[:, -1, :], dim=-1)
-                
-                #lock any finished beams, so only predict EOS when done
-                is_finished = (generated[:, -1] == eos_token_id)
-                if is_finished.any():
-                    next_log_probs[is_finished] =  -1e9
-                    next_log_probs[is_finished, eos_token_id] = 0
-
-                
-                full_scores = beam_scores.unsqueeze(1) + next_log_probs
-                topk_scores, topk_indices = full_scores.view(-1).topk(beam_size)
-
-                beam_indices = topk_indices // vocab_size
-                token_indices = topk_indices % vocab_size
-
-
-                generated = torch.cat([generated[beam_indices], token_indices.unsqueeze(1)], dim=1)
-                beam_scores = topk_scores
-
-            #picking the best beam
-            best_idx = beam_scores.argmax()
-            best_seq = generated[best_idx, 1:]
-            final_ids.append(best_seq)
-
-               
-        # pad to max length
-        max_T = max(id.size(0) for id in final_ids)
+            final_logits.append(instance_logits)# pad to max length
+        max_T = max(logits.size(1) for logits in final_logits)
         padded = []
-        for id in final_ids:
-            pad_len = max_T - id.size(0)
+        for logits in final_logits:
+            pad_len = max_T - logits.size(1)
             if pad_len > 0:
-                pad_vector = torch.full((pad_len,), pad_token_id, dtype=torch.long, device=vis_embeds.device)
-                id = torch.cat([id, pad_vector])
-            padded.append(id.unsqueeze(0))
+                pad_tensor = torch.zeros((1, pad_len, logits.size(2)), device=logits.device)
+                logits = torch.cat([logits, pad_tensor], dim=1)
+            padded.append(logits)
 
+        final_logits_tensor = torch.cat(padded, dim=0)  # [N, max_T, vocab]
+        final_logits_softmax = torch.softmax(final_logits_tensor, dim=-1)
+        _, topi = final_logits_softmax.topk(1, dim=-1)
         model.train(prev_training)
-        return torch.cat(padded, dim = 0)  # [N, max_T]
+        return topi.squeeze(-1)  # [N, max_T]
+
 
     def prepare_targets(self, targets):
         new_targets = []
