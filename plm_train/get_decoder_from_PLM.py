@@ -3,8 +3,8 @@ import torch
 import torch.nn.functional as F
 import torch.nn as nn
 
-init_BART_path =  'PLM_WEIGHT_DIR'
-saved_decoder_path = 'OUTPUT_PLM_DEC_DIR/bart_decoder_lm_head.pt'
+init_BART_path = 'facebook/bart-base'
+saved_decoder_path = 'plm_weights/bart_base_decoder.pt'
 
 def get_dec_from_BART(bart_pretrained,saved_dec_path):
     model = BartForConditionalGeneration.from_pretrained(init_BART_path)
