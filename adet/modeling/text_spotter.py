@@ -120,6 +120,8 @@ class TransformerPureDetector(nn.Module):
         if cfg.MODEL.BACKBONE.NAME == "build_vitaev2_backbone":
             self.min_size_test = cfg.INPUT.MIN_SIZE_TEST
             self.max_size_test = cfg.INPUT.MAX_SIZE_TEST
+        
+        self.beam_size = cfg.MODEL.TRANSFORMER.BEAM_SIZE
 
         d2_backbone = MaskedBackbone(cfg)
         backbone = Joiner(
@@ -243,7 +245,7 @@ class TransformerPureDetector(nn.Module):
 
             return processed_results
 
-    def run_inference_w_BART(self, model, vis_embeds, max_len=27, beam_size = 25):
+    def run_inference_w_BART(self, model, vis_embeds, max_len=27, beam_size=1):
         prev_training = model.training
         model.eval()
         final_ids = []
@@ -385,7 +387,7 @@ class TransformerPureDetector(nn.Module):
                         beam_output_wo_spec = torch.full((0, max_len), self.criterion.lang_model.config.pad_token_id, dtype=torch.long, device=text_per_image.device)
                         result.recs = beam_output_wo_spec
                     else:       
-                        result.recs = self.run_inference_w_BART(self.criterion.lang_model, text_per_image,100) # [N, T, Lv]     
+                        result.recs = self.run_inference_w_BART(self.criterion.lang_model, text_per_image, max_len=max_len, beam_size=self.beam_size) # [N, T, Lv]     
                     results.append(result)
 
 
@@ -412,7 +414,7 @@ class TransformerPureDetector(nn.Module):
                         beam_output_wo_spec = torch.full((0, max_len), self.criterion.lang_model.config.pad_token_id, dtype=torch.long, device=text_per_image.device)
                         result.recs = beam_output_wo_spec
                     else:       
-                        result.recs = self.run_inference_w_BART(self.criterion.lang_model, text_per_image,max_len=27) # [N, T, Lv]     
+                        result.recs = self.run_inference_w_BART(self.criterion.lang_model, text_per_image, max_len=max_len, beam_size=self.beam_size) # [N, T, Lv]     
                 
                     results.append(result)
 

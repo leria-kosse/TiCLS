@@ -87,6 +87,7 @@ _C.MODEL.TRANSFORMER.CUSTOM_DICT = "" # Path to the character class file.
 _C.MODEL.TRANSFORMER.NUM_POINTS = 25  # the number of point queries for each instance
 _C.MODEL.TRANSFORMER.TEMPERATURE = 10000
 _C.MODEL.TRANSFORMER.BOUNDARY_HEAD = True # True: with boundary predictions, False: only with center lines
+_C.MODEL.TRANSFORMER.BEAM_SIZE = 1
 
 _C.MODEL.TRANSFORMER.LOSS = CN()
 _C.MODEL.TRANSFORMER.LOSS.AUX_LOSS = True
