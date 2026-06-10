@@ -33,7 +33,7 @@ python setup.py build develop
 | ICDAR 2015    | Pretrain  | [Download Weights](https://drive.google.com/file/d/1ei_vrvuAnmLZPZ_-yEToRdtoGpgEr8R5/view?usp=drive_link) |
 | ICDAR 2015    | Finetune  | [Download Weights](https://drive.google.com/file/d/16sTq5nC_YvFYDXJlzp07dMoGYTMU4T7Y/view?usp=drive_link) |
 | TotalText     | Pretrain  | [Download Weights](https://drive.google.com/file/d/1da8HaaVaCIqnJycc4_Y6D6S3GQ9ic1Tl/view?usp=drive_link) |
-|TotalText   | Finetune  | [Download Weights](https://drive.google.com/file/d/10orop_RrLtl2OtJfdtVbGwZ36292YcxU/view?usp=drive_link) |
+| TotalText     | Finetune  | [Download Weights](https://drive.google.com/file/d/10orop_RrLtl2OtJfdtVbGwZ36292YcxU/view?usp=drive_link) |
 
 ### PLM Weights
 | Component            | Download URL |
