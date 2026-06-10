@@ -245,7 +245,7 @@ class TransformerPureDetector(nn.Module):
 
             return processed_results
 
-    def run_inference_w_BART(self, model, vis_embeds, max_len=27, beam_size=1):
+    def run_inference_w_BART(self, model, vis_embeds, max_len=27, beam_size=3):
         prev_training = model.training
         model.eval()
         final_ids = []
