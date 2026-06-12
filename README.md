@@ -13,7 +13,7 @@ cd sticls
 
 conda env create -f conda-environment.yaml
 conda run -n sticls setup-environment.sh
-python setup.py build develop
+conda run -n sticls python setup.py build develop
 ```
 
 ## Model Weights
