@@ -527,7 +527,11 @@ class TextEvaluator():
         result = text_result_full["e2e_method"]
         groups = re.match(template, result).groups()
         self._results[groups[0]] = {groups[i*2+1]: float(groups[(i+1)*2]) for i in range(3)}
+        metrics_path = os.path.join(self._output_dir, "metrics.json")
+        with open(metrics_path, "w") as f:
+            json.dump(self._results, f, indent=4)
 
+        
         return copy.deepcopy(self._results)
 
 
