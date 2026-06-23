@@ -50,10 +50,10 @@ def load_checkpoint_BART(ckpt):
             }
     return bart_state_dict
 
-def get_language_model_BART_dec():
+def get_language_model_BART_dec(v_size):
 
     config = BartConfig(
-    vocab_size=194,
+    vocab_size=v_size,
     d_model=768,
     decoder_attention_heads=12,
     decoder_ffn_dim=3072,
@@ -83,7 +83,7 @@ def get_language_model_BART_dec():
     torch.cuda.empty_cache()
     return decoder_model
 
-def get_language_tokenizer_BART():
+def get_language_tokenizer_BART(vocab_size=None):
     # can use the same tokenizer during training
     tokenizer = BartTokenizer.from_pretrained(init_BART_path)
     return tokenizer

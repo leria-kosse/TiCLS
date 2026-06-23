@@ -83,8 +83,8 @@ class SetCriterion(nn.Module):
         self.focal_alpha = focal_alpha
         self.focal_gamma = focal_gamma
         self.num_ctrl_points = num_ctrl_points
-        self.lang_model = get_language_model_BART_dec()
-        self.lang_tokenizer = get_language_tokenizer_BART()
+        self.lang_model = get_language_model_BART_dec(self.voc_size)
+        self.lang_tokenizer = get_language_tokenizer_BART(self.voc_size)
 
     def train_plm(self,lang_embs,target_texts):
 
