@@ -15,8 +15,12 @@ _PREDEFINED_SPLITS_PIC = {
 metadata_pic = {
     "thing_classes": ["person"]
 }
-data_root = Path('/home/kosseval/sticls/datasets')
-token_json_dir = Path('/home/kosseval/sticls/datasets/annotations')
+
+data_path = os.getenv("IMAGES_JPG", "/data/raw/scenetext/scenes-20150306120000")
+data_root = Path(data_path)
+json_path = os.getenv("ANNOTATIONS", "/data/raw/scenetext/models/ticls/annotations/wacv-20260610155025") + ("/train")
+token_json_dir = Path(json_path)
+
 
 _PREDEFINED_SPLITS_TEXT = {
     # datasets with bezier annotations
@@ -25,15 +29,14 @@ _PREDEFINED_SPLITS_TEXT = {
     "syntext1_train": (os.path.join(data_root,"syntext1/images/syntext_word_eng"), os.path.join(token_json_dir,"syntext1_train_96voc_bart_base.json")),
     "syntext2_train": (os.path.join(data_root,"syntext2/images/emcs_imgs"), os.path.join(token_json_dir,"syntext2_train_96voc_bart_base.json")),
     "icdar2013_train": (os.path.join(data_root,"icdar2013/train_images"), os.path.join(token_json_dir,"icdar13_train_96voc_bart_base.json")),
-    "icdar2015_train": (os.path.join(data_root,"icdar2015/train_images"), os.path.join(token_json_dir,"icdar15_train_96voc_bart_base.json")),
-    "ic15_test": (os.path.join(data_root,"icdar2015/test_images"), os.path.join(token_json_dir,"icdar15_test.json")),
+    "icdar2015_train": (os.path.join(data_root,"icdar2015/train_images"), os.path.join(token_json_dir,"train/ic15/icdar15_train_96voc_bart_base.json")),
+    "ic15_test": (os.path.join(data_root,"test"), os.path.join(token_json_dir,"icdar15_test.json")),
     "mltbezier_word_train": (os.path.join(data_root,"mlt2017/MLT_train_images"), os.path.join(token_json_dir,"mlt2017_train_bart_base.json")),
     "textocr_train": (os.path.join(data_root,"textocr/train_images"), os.path.join(token_json_dir,"text_ocr_1_bart_base.json")),
     "ctw1500_word_poly_train": (os.path.join(data_root,"ctw1500/ctw1500/train_images"), os.path.join(token_json_dir,"ctw_train_bart_base.json")),
     "ctw1500_word_poly_test": (os.path.join(data_root,"ctw1500/ctw1500/test_images"), os.path.join(token_json_dir,"ctw_test_bart_base.json")),
 
 }
-
 metadata_text = {
     "thing_classes": ["text"]
 }

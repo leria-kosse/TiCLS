@@ -59,17 +59,20 @@ class TextEvaluator():
         self.lexicon_type = cfg.TEST.LEXICON_TYPE
         self.edit_th_default = cfg.TEST.EDIT_DISTANCE_THRESHOLD
         # use dataset_name to decide eval_gt_path
+        base_anno = os.getenv("ANNOTATIONS", "/data/raw/scenetext/models/ticls/annotations/wacv-20260610155025/data")
+        annotations_path = os.path.join(base_anno, "test")
         if "totaltext" in dataset_name:
-            self._text_eval_gt_path = "datasets/gt_totaltext.zip"
+            self._text_eval_gt_path = annotations_path + "/gt_totaltext.zip"
             self._word_spotting = True
         elif "ctw1500" in dataset_name:
-            self._text_eval_gt_path = "datasets/gt_ctw1500.zip"
+            self._text_eval_gt_path =  annotations_path + "/gt_ctw1500.zip"
             self._word_spotting = False
         elif "ic15" in dataset_name:
-            self._text_eval_gt_path = "datasets/gt_icdar2015.zip"
+            self._text_eval_gt_path =  annotations_path + "/gt_icdar2015.zip"
             self._word_spotting = False
         else:
             self._text_eval_gt_path = ""
+
 
     def reset(self):
         self._predictions = []
@@ -153,11 +156,13 @@ class TextEvaluator():
             os.mkdir(output_file)
         files = glob.glob(origin_file+'*.txt')
         files.sort()
+        base_anno = os.getenv("ANNOTATIONS", "/data/raw/scenetext/models/ticls/annotations/wacv-20260610155025/data")
+        annotations_path = os.path.join(base_anno, "test")
         if "totaltext" in self.dataset_name:
             if not self.lexicon_type == None:
-                lexicon_path = 'datasets/totaltext/tt_lexicon.txt'
+                lexicon_path =  annotations_path + '/totaltext/tt_lexicon.txt'
                 lexicon_fid=open(lexicon_path, 'r')
-                pair_list = open('datasets/totaltext/tt_pair_list.txt', 'r')
+                pair_list = open(annotations_path + '/totaltext/tt_pair_list.txt', 'r')
                 pairs = dict()
                 for line in pair_list.readlines():
                     line=line.strip()
@@ -171,9 +176,9 @@ class TextEvaluator():
                     lexicon.append(line)
         elif "ctw1500" in self.dataset_name:
             if not self.lexicon_type == None:
-                lexicon_path = 'datasets/ctw1500/weak_voc_new.txt'
+                lexicon_path =  annotations_path + '/ctw1500/weak_voc_new.txt'
                 lexicon_fid=open(lexicon_path, 'r')
-                pair_list = open('datasets/ctw1500/weak_voc_pair_list.txt', 'r')
+                pair_list = open(annotations_path + '/ctw1500/weak_voc_pair_list.txt', 'r')
                 pairs = dict()
                 lexicon_fid=open(lexicon_path, 'r')
                 lexicon=[]
@@ -184,9 +189,9 @@ class TextEvaluator():
         elif "ic15" in self.dataset_name:
             if self.lexicon_type==1: 
                 # generic lexicon
-                lexicon_path = 'datasets/ic15/GenericVocabulary_new.txt'
+                lexicon_path =  annotations_path + '/ic15/GenericVocabulary_new.txt'
                 lexicon_fid=open(lexicon_path, 'r')
-                pair_list = open('datasets/ic15/GenericVocabulary_pair_list.txt', 'r')
+                pair_list = open(annotations_path + '/ic15/GenericVocabulary_pair_list.txt', 'r')
                 pairs = dict()
                 for line in pair_list.readlines():
                     line=line.strip()
@@ -200,9 +205,9 @@ class TextEvaluator():
                     lexicon.append(line)
             if self.lexicon_type==2:
                 # weak lexicon
-                lexicon_path = 'datasets/ic15/ch4_test_vocabulary_new.txt'
+                lexicon_path =   annotations_path + '/ic15/ch4_test_vocabulary_new.txt'
                 lexicon_fid=open(lexicon_path, 'r')
-                pair_list = open('datasets/ic15/ch4_test_vocabulary_pair_list.txt', 'r')
+                pair_list = open(annotations_path + '/ic15/ch4_test_vocabulary_pair_list.txt', 'r')
                 pairs = dict()
                 for line in pair_list.readlines():
                     line=line.strip()
@@ -216,9 +221,9 @@ class TextEvaluator():
                     lexicon.append(line)
         elif "inversetext" in self.dataset_name:
             if not self.lexicon_type == None:
-                lexicon_path = 'datasets/inversetext/inversetext_lexicon.txt'
+                lexicon_path =  annotations_path + '/inversetext/inversetext_lexicon.txt'
                 lexicon_fid=open(lexicon_path, 'r')
-                pair_list = open('datasets/inversetext/inversetext_pair_list.txt', 'r')
+                pair_list = open(annotations_path + '/inversetext/inversetext_pair_list.txt', 'r')
                 pairs = dict()
                 for line in pair_list.readlines():
                     line=line.strip()
@@ -265,15 +270,16 @@ class TextEvaluator():
 
         def _ensure_clockwise(points):
             return list(points)[::-1] if _signed_area(points) >= 0 else points             
-
+        base_anno = os.getenv("ANNOTATIONS", "/data/raw/scenetext/models/ticls/annotations/wacv-20260610155025/data")
+        annotations_path = os.path.join(base_anno, "test")
         for i in files:
             if "ic15" in self.dataset_name:
                 out = output_file + 'res_img_' + str(int(i.split('/')[-1].split('.')[0])) + '.txt'
                 out_full = output_file_full + 'res_img_' + str(int(i.split('/')[-1].split('.')[0])) + '.txt'
                 if self.lexicon_type==3:
-                    lexicon_path = 'datasets/ic15/new_strong_lexicon/new_voc_img_' + str(int(i.split('/')[-1].split('.')[0])) + '.txt'
+                    lexicon_path =  annotations_path  + '/ic15/new_strong_lexicon/new_voc_img_' + str(int(i.split('/')[-1].split('.')[0])) + '.txt'
                     lexicon_fid=open(lexicon_path, 'r')
-                    pair_list = open('datasets/ic15/new_strong_lexicon/pair_voc_img_' + str(int(i.split('/')[-1].split('.')[0])) + '.txt')
+                    pair_list = open(annotations_path + '/ic15/new_strong_lexicon/pair_voc_img_' + str(int(i.split('/')[-1].split('.')[0])) + '.txt')
                     pairs = dict()
                     for line in pair_list.readlines():
                         line=line.strip()
