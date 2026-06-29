@@ -59,7 +59,7 @@ class TextEvaluator():
         self.lexicon_type = cfg.TEST.LEXICON_TYPE
         self.edit_th_default = cfg.TEST.EDIT_DISTANCE_THRESHOLD
         # use dataset_name to decide eval_gt_path
-        base_anno = os.getenv("ANNOTATIONS", "/data/raw/scenetext/models/ticls/annotations/wacv-20260610155025/data")
+        base_anno = os.path.join(Path(__file__).parent,'../../datasets/annotations')# Refer to REPO/datasets
         annotations_path = os.path.join(base_anno, "test")
         if "totaltext" in dataset_name:
             self._text_eval_gt_path = annotations_path + "/gt_totaltext.zip"
@@ -156,7 +156,7 @@ class TextEvaluator():
             os.mkdir(output_file)
         files = glob.glob(origin_file+'*.txt')
         files.sort()
-        base_anno = os.getenv("ANNOTATIONS", "/data/raw/scenetext/models/ticls/annotations/wacv-20260610155025/data")
+        base_anno = os.path.join(Path(__file__).parent,'../../datasets/annotations') # Refer to REPO/datasets
         annotations_path = os.path.join(base_anno, "test")
         if "totaltext" in self.dataset_name:
             if not self.lexicon_type == None:
@@ -270,7 +270,7 @@ class TextEvaluator():
 
         def _ensure_clockwise(points):
             return list(points)[::-1] if _signed_area(points) >= 0 else points             
-        base_anno = os.getenv("ANNOTATIONS", "/data/raw/scenetext/models/ticls/annotations/wacv-20260610155025/data")
+        base_anno = os.path.join(Path(__file__).parent,'../../datasets/annotations') # Refer to REPO/datasets
         annotations_path = os.path.join(base_anno, "test")
         for i in files:
             if "ic15" in self.dataset_name:
