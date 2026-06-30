@@ -522,6 +522,20 @@ class TextEvaluator():
         dict_lexicon = {"1": "Generic", "2": "Weak", "3": "Strong"}
         text_result_full = self.evaluate_with_official_code(result_path_full, self._text_eval_gt_path) # with lexicon
         text_result_full["e2e_method"] = dict_lexicon[str(self.lexicon_type)] + "-" + text_result_full["e2e_method"]
+        if "per_sample" in text_result_full:
+            clean_detections={}
+            for img_name, data in text_result_full["per_sample"].items():
+                clean_detections[img_name]={
+                    "precision": data["precision"],
+                    "recall": data["recall"],
+                    "hmean": data["hmean"],
+                    "gt_words": data["gtTrans"],
+                    "det_words": data["detTrans"],
+                    "matches": data["pairs"]
+                    }                  
+            detections_path = os.path.join(self._output_dir, "detections.json")
+            with open(detections_path, "w") as f:
+                json.dump(clean_detections, f, indent=4)
         os.remove(result_path)
         os.remove(result_path_full)
         # parse

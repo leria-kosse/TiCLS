@@ -426,7 +426,7 @@ def main_evaluation(p,det_file, gt_file, default_evaluation_params_fn,validate_d
         resultsOutputname = p['o'] + '/results.zip'
         outZip = zipfile.ZipFile(resultsOutputname, mode='w', allowZip64=True)
 
-        del resDict['per_sample']
+       # del resDict['per_sample']
         if 'output_items' in resDict.keys():
             del resDict['output_items']
 
