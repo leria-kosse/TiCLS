@@ -11,6 +11,8 @@ import torch
 from collections import OrderedDict
 from fvcore.common.file_io import PathManager
 from pycocotools.coco import COCO
+from pathlib import Path
+
 
 from detectron2.utils import comm
 from detectron2.data import MetadataCatalog
