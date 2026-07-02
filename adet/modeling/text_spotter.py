@@ -277,8 +277,7 @@ class TransformerPureDetector(nn.Module):
                     break
 
             final_logits.append(instance_logits)
-
-        # pad to max length
+            # pad to max length
         max_T = max(logits.size(1) for logits in final_logits)
         padded = []
         for logits in final_logits:

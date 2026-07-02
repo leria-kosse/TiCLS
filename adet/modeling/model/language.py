@@ -80,6 +80,7 @@ def get_language_model_BART_dec(vocab_size, weights_path):
     torch.cuda.empty_cache()
     return decoder_model
 
+
 def get_language_tokenizer_BART(tokenizer_path):
     # can use the same tokenizer during training
     tokenizer = BartTokenizer.from_pretrained(tokenizer_path)

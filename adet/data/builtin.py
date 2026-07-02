@@ -15,25 +15,38 @@ _PREDEFINED_SPLITS_PIC = {
 metadata_pic = {
     "thing_classes": ["person"]
 }
-data_root = Path('YOUR_ROOT_IMG_PATH')
-token_json_dir = Path('YOUR_ROOT_ANNOTATION_PATH')
+
+data_path = os.path.join(Path(__file__).parent,'../../datasets') # Refer to REPO/datasets
+image_root = os.path.join(data_path,'images')
+token_json_dir = os.path.join(data_path,'annotations')
+
 
 _PREDEFINED_SPLITS_TEXT = {
     # datasets with bezier annotations
-    "totaltext_train": (os.path.join(data_root,"totaltext/train_images"),os.path.join(token_json_dir,"totaltext_train_96voc_bart_base.json")),
-    "totaltext_val": (os.path.join(data_root,"totaltext/test_images"), os.path.join(token_json_dir,"totaltext_test.json")),
-    "syntext1_train": (os.path.join(data_root,"syntext1/images/syntext_word_eng"), os.path.join(token_json_dir,"syntext1_train_96voc_bart_base.json")),
-    "syntext2_train": (os.path.join(data_root,"syntext2/images/emcs_imgs"), os.path.join(token_json_dir,"syntext2_train_96voc_bart_base.json")),
-    "icdar2013_train": (os.path.join(data_root,"icdar2013/train_images"), os.path.join(token_json_dir,"icdar13_train_96voc_bart_base.json")),
-    "icdar2015_train": (os.path.join(data_root,"icdar2015/train_images"), os.path.join(token_json_dir,"icdar15_train_96voc_bart_base.json")),
-    "ic15_test": (os.path.join(data_root,"icdar2015/test_images"), os.path.join(token_json_dir,"icdar15_test.json")),
-    "mltbezier_word_train": (os.path.join(data_root,"mlt2017/MLT_train_images"), os.path.join(token_json_dir,"mlt2017_train_bart_base.json")),
-    "textocr_train": (os.path.join(data_root,"textocr/train_images"), os.path.join(token_json_dir,"text_ocr_1_bart_base.json")),
-    "ctw1500_word_poly_train": (os.path.join(data_root,"ctw1500/ctw1500/train_images"), os.path.join(token_json_dir,"ctw_train_bart_base.json")),
-    "ctw1500_word_poly_test": (os.path.join(data_root,"ctw1500/ctw1500/test_images"), os.path.join(token_json_dir,"ctw_test_bart_base.json")),
+    "totaltext_train": (os.path.join(image_root,"totaltext/train"),
+                        os.path.join(token_json_dir,"train/totaltext_train_96voc_bart_base.json")),
+    "totaltext_val":   (os.path.join(image_root,"totaltext/test"),
+                        os.path.join(token_json_dir,"totaltext_test.json")),
+    "syntext1_train":  (os.path.join(image_root,"syntext1/images/syntext_word_eng"),
+                        os.path.join(token_json_dir,"train/syntext1_train_96voc_bart_base.json")),
+    "syntext2_train":  (os.path.join(image_root,"syntext2/images/emcs_imgs"),
+                        os.path.join(token_json_dir,"train/syntext2_train_96voc_bart_base.json")),
+    "icdar2013_train": (os.path.join(image_root,"icdar2013/train"),
+                        os.path.join(token_json_dir,"train/icdar13_train_96voc_bart_base.json")),
+    "icdar2015_train": (os.path.join(image_root,"icdar2015/train"),
+                        os.path.join(token_json_dir,"train/icdar15_train_96voc_bart_base.json")),
+    "ic15_test":       (os.path.join(image_root,"icdar2015/test"),
+                        os.path.join(token_json_dir,"train/icdar15_test.json")),
+    "mltbezier_word_train": (os.path.join(image_root,"mlt2017/MLT_train_images"),
+                             os.path.join(token_json_dir,"train/mlt2017_train_bart_base.json")),
+    "textocr_train":   (os.path.join(image_root,"textocr/train"),
+                        os.path.join(token_json_dir,"train/text_ocr_1_bart_base.json")),
+    "ctw1500_word_poly_train": (os.path.join(image_root,"ctw1500/ctw1500/train"),
+                                os.path.join(token_json_dir,"train/ctw_train_bart_base.json")),
+    "ctw1500_word_poly_test": (os.path.join(image_root,"ctw1500/ctw1500/test_images"),
+                               os.path.join(token_json_dir,"train/ctw_test_bart_base.json")),
 
 }
-
 metadata_text = {
     "thing_classes": ["text"]
 }
