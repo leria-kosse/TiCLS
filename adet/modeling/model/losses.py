@@ -60,7 +60,9 @@ class SetCriterion(nn.Module):
             voc_size,
             num_ctrl_points,
             focal_alpha=0.25,
-            focal_gamma=2.0
+            focal_gamma=2.0,
+            lm_weights=None,
+            lm_tokenizer=None
     ):
         """ Create the criterion.
         Parameters:
@@ -83,8 +85,8 @@ class SetCriterion(nn.Module):
         self.focal_alpha = focal_alpha
         self.focal_gamma = focal_gamma
         self.num_ctrl_points = num_ctrl_points
-        self.lang_model = get_language_model_BART_dec()
-        self.lang_tokenizer = get_language_tokenizer_BART()
+        self.lang_model = get_language_model_BART_dec(self.voc_size, lm_weights)
+        self.lang_tokenizer = get_language_tokenizer_BART(lm_tokenizer)
 
     def train_plm(self,lang_embs,target_texts):
 

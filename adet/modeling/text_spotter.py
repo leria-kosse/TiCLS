@@ -178,7 +178,9 @@ class TransformerPureDetector(nn.Module):
             cfg.MODEL.TRANSFORMER.VOC_SIZE,
             self.detection_transformer.num_points,
             focal_alpha=loss_cfg.FOCAL_ALPHA,
-            focal_gamma=loss_cfg.FOCAL_GAMMA
+            focal_gamma=loss_cfg.FOCAL_GAMMA,
+            lm_weights=cfg.MODEL.TRANSFORMER.LM_WEIGHTS,
+            lm_tokenizer=cfg.MODEL.TRANSFORMER.LM_TOKENIZER
         )
 
         pixel_mean = torch.Tensor(cfg.MODEL.PIXEL_MEAN).to(self.device).view(3, 1, 1)
