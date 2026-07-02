@@ -68,6 +68,8 @@ _C.MODEL.ViTAEv2.DROP_PATH_RATE = 0.2
 # (Deformable) Transformer Options
 # ---------------------------------------------------------------------------- #
 _C.MODEL.TRANSFORMER = CN()
+_C.MODEL.TRANSFORMER.LM_WEIGHTS = ""
+_C.MODEL.TRANSFORMER.LM_TOKENIZER = ""
 _C.MODEL.TRANSFORMER.ENABLED = False
 _C.MODEL.TRANSFORMER.INFERENCE_TH_TEST = 0.4
 _C.MODEL.TRANSFORMER.AUX_LOSS = True
@@ -117,3 +119,4 @@ _C.SOLVER.DDP_FIND_UNUSED_PARAMETERS = False
 # 1 - Full lexicon (for totaltext)
 _C.TEST.LEXICON_TYPE = 1
 _C.TEST.EDIT_DISTANCE_THRESHOLD = 1.5
+

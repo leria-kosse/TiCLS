@@ -4,8 +4,6 @@ import torch.nn.functional as F
 import torch.nn as nn
 from transformers.models.bart.modeling_bart import BartDecoder
 
-init_BART_dec_path = '/home/kosseval/sticls/plm_weights/bart_decoder_lm_head.pt'
-init_BART_path = '/home/kosseval/sticls/plm_weights/checkpoint/'
 
 ckpt_BART = ''
 class DecoderWithLMHead(nn.Module):
@@ -50,10 +48,10 @@ def load_checkpoint_BART(ckpt):
             }
     return bart_state_dict
 
-def get_language_model_BART_dec(v_size):
+def get_language_model_BART_dec(vocab_size, weights_path):
 
     config = BartConfig(
-    vocab_size=v_size,
+    vocab_size=vocab_size,
     d_model=768,
     decoder_attention_heads=12,
     decoder_ffn_dim=3072,
@@ -62,8 +60,8 @@ def get_language_model_BART_dec(v_size):
 
     decoder_model = DecoderWithLMHead(config)
 
-    print(f'=========== Uploading decoder weights from {init_BART_dec_path} ===========')
-    state_dict = torch.load(init_BART_dec_path)
+    print(f'=========== Uploading decoder weights from {weights_path} ===========')
+    state_dict = torch.load(weights_path)
 
     decoder_state = {f"decoder.{k}": v for k, v in state_dict.items() if not k.startswith("lm_head")}
     lm_head_state = {k: v for k, v in state_dict.items() if k.startswith("lm_head")}
@@ -83,7 +81,7 @@ def get_language_model_BART_dec(v_size):
     torch.cuda.empty_cache()
     return decoder_model
 
-def get_language_tokenizer_BART(vocab_size=None):
+def get_language_tokenizer_BART(tokenizer_path):
     # can use the same tokenizer during training
-    tokenizer = BartTokenizer.from_pretrained(init_BART_path)
+    tokenizer = BartTokenizer.from_pretrained(tokenizer_path)
     return tokenizer
