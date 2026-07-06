@@ -54,7 +54,7 @@ class TextEvaluator():
         json_file = PathManager.get_local_path(self._metadata.json_file)
         with contextlib.redirect_stdout(io.StringIO()):
             self._coco_api = COCO(json_file)
-        tokenizer_path=cfg.MODEL.TRANSFORMER.LM_TOKENIZER
+        tokenizer_path=cfg.MODEL.LANGUAGE.TOKENIZER
         self.bert_tokenizer = get_language_tokenizer_BART(tokenizer_path)
         self.dataset_name = dataset_name
         self.submit = False

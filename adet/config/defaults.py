@@ -65,11 +65,17 @@ _C.MODEL.ViTAEv2.TYPE = 'vitaev2_s'
 _C.MODEL.ViTAEv2.DROP_PATH_RATE = 0.2
 
 # ---------------------------------------------------------------------------- #
+# Language Options
+# ---------------------------------------------------------------------------- #
+_C.MODEL.LANGUAGE = CN()
+_C.MODEL.LANGUAGE.WEIGHTS = ""
+_C.MODEL.LANGUAGE.TOKENIZER = ""
+
+
+# ---------------------------------------------------------------------------- #
 # (Deformable) Transformer Options
 # ---------------------------------------------------------------------------- #
 _C.MODEL.TRANSFORMER = CN()
-_C.MODEL.TRANSFORMER.LM_WEIGHTS = ""
-_C.MODEL.TRANSFORMER.LM_TOKENIZER = ""
 _C.MODEL.TRANSFORMER.ENABLED = False
 _C.MODEL.TRANSFORMER.INFERENCE_TH_TEST = 0.4
 _C.MODEL.TRANSFORMER.AUX_LOSS = True
