@@ -596,7 +596,7 @@ class TextEvaluator():
         # print(rec,'rec')
         out_text = self.bert_tokenizer.decode(rec)
         #need to do some replacement       
-        print(out_text)
+        # print(out_text)
         out_text =  out_text.replace("[CLS]","")
         out_text =  out_text.replace("[UNK]","")
         # out_text =  out_text.replace(" ","")
@@ -607,7 +607,7 @@ class TextEvaluator():
         out_text =  out_text.replace("<unk>","")
         out_text =  out_text.replace("</s>","")
         out_text =  out_text.replace("<pad>","")
-        print(out_text)
+        # print(out_text)
         if len(out_text) == 0:
             return '###'
         return out_text
