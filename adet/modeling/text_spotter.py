@@ -120,7 +120,8 @@ class TransformerPureDetector(nn.Module):
         if cfg.MODEL.BACKBONE.NAME == "build_vitaev2_backbone":
             self.min_size_test = cfg.INPUT.MIN_SIZE_TEST
             self.max_size_test = cfg.INPUT.MAX_SIZE_TEST
-            
+
+        self.inference_method = cfg.TEST.INFERENCE_METHOD
         self.beam_size = cfg.MODEL.TRANSFORMER.BEAM_SIZE
 
         d2_backbone = MaskedBackbone(cfg)
