@@ -54,7 +54,7 @@ class TextEvaluator():
         json_file = PathManager.get_local_path(self._metadata.json_file)
         with contextlib.redirect_stdout(io.StringIO()):
             self._coco_api = COCO(json_file)
-        tokenizer_path=cfg.MODEL.TRANSFORMER.LM_TOKENIZER
+        tokenizer_path=cfg.MODEL.LANGUAGE.TOKENIZER
         self.bert_tokenizer = get_language_tokenizer_BART(tokenizer_path)
         self.dataset_name = dataset_name
         self.submit = False
@@ -406,6 +406,7 @@ class TextEvaluator():
 
                     # if match_dist < 3.5 :
                     if match_dist < edit_th:
+
                         rec_full = match_word
                         if "ctw1500" in self.dataset_name:
                             coord_str = ",".join(f"{float(x)},{float(y)}" for x, y in pts)
@@ -596,7 +597,7 @@ class TextEvaluator():
         # print(rec,'rec')
         out_text = self.bert_tokenizer.decode(rec)
         #need to do some replacement       
-        print(out_text)
+        # print(out_text)
         out_text =  out_text.replace("[CLS]","")
         out_text =  out_text.replace("[UNK]","")
         # out_text =  out_text.replace(" ","")
@@ -607,7 +608,7 @@ class TextEvaluator():
         out_text =  out_text.replace("<unk>","")
         out_text =  out_text.replace("</s>","")
         out_text =  out_text.replace("<pad>","")
-        print(out_text)
+        # print(out_text)
         if len(out_text) == 0:
             return '###'
         return out_text

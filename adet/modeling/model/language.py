@@ -4,7 +4,6 @@ import torch.nn.functional as F
 import torch.nn as nn
 from transformers.models.bart.modeling_bart import BartDecoder
 
-
 ckpt_BART = ''
 class DecoderWithLMHead(nn.Module):
     def __init__(self, config: BartConfig):

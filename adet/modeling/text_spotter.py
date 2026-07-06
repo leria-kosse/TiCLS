@@ -180,8 +180,8 @@ class TransformerPureDetector(nn.Module):
             self.detection_transformer.num_points,
             focal_alpha=loss_cfg.FOCAL_ALPHA,
             focal_gamma=loss_cfg.FOCAL_GAMMA,
-            lm_weights=cfg.MODEL.TRANSFORMER.LM_WEIGHTS,
-            lm_tokenizer=cfg.MODEL.TRANSFORMER.LM_TOKENIZER
+            lm_weights=cfg.MODEL.LANGUAGE.WEIGHTS,
+            lm_tokenizer=cfg.MODEL.LANGUAGE.TOKENIZER
         )
 
         pixel_mean = torch.Tensor(cfg.MODEL.PIXEL_MEAN).to(self.device).view(3, 1, 1)

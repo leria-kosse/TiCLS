@@ -88,7 +88,7 @@ class SetCriterion(nn.Module):
         self.lang_model = get_language_model_BART_dec(self.voc_size, lm_weights)
         self.lang_tokenizer = get_language_tokenizer_BART(lm_tokenizer)
 
-
+        
     def train_plm(self,lang_embs,target_texts):
 
         bos = torch.full((target_texts.size(0), 1), self.lang_tokenizer.bos_token_id, device=lang_embs.device)
