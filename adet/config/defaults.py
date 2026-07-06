@@ -71,7 +71,6 @@ _C.MODEL.LANGUAGE = CN()
 _C.MODEL.LANGUAGE.WEIGHTS = ""
 _C.MODEL.LANGUAGE.TOKENIZER = ""
 
-
 # ---------------------------------------------------------------------------- #
 # (Deformable) Transformer Options
 # ---------------------------------------------------------------------------- #
@@ -125,4 +124,6 @@ _C.SOLVER.DDP_FIND_UNUSED_PARAMETERS = False
 # 1 - Full lexicon (for totaltext)
 _C.TEST.LEXICON_TYPE = 1
 _C.TEST.EDIT_DISTANCE_THRESHOLD = 1.5
+_C.TEST.INFERENCE_METHOD = "greedy"
+
 

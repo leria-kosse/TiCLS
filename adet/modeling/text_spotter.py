@@ -246,7 +246,61 @@ class TransformerPureDetector(nn.Module):
 
             return processed_results
 
-    def run_inference_w_BART(self, model, vis_embeds, max_len=27, beam_size=3):
+    def run_inference_w_BART(self, model, vis_embeds, max_len=27, method="greedy", beam_size=3):
+        if method == "greedy":
+            return self.run_inference_greedy(model, vis_embeds, max_len)
+        else: #beam
+            return self.run_inference_beam(model, vis_embeds, max_len, beam_size)
+
+    def run_inference_greedy(self, model, vis_embeds, max_len):
+        prev_training = model.training
+        model.eval()
+        final_logits = []
+        num_inst = vis_embeds.size(0)
+        pad_token_id = model.config.pad_token_id
+        bos_token_id = model.config.decoder_start_token_id
+        eos_token_id = model.config.eos_token_id
+
+        for i in range(num_inst):
+            encoder_hidden = vis_embeds[i].unsqueeze(0)  # [1, L, D]
+            generated = torch.full((1, 1), bos_token_id, dtype=torch.long, device=vis_embeds.device)
+
+            instance_logits = []
+
+            for _ in range(max_len):
+                logits = model(
+                    input_ids=generated,
+                    encoder_hidden_states=encoder_hidden,
+                    attention_mask=None,  # or real attn_mask if needed
+                )  # [1, T, vocab]
+
+                next_token_logits = logits[:, -1, :]       # [1, vocab]
+                next_token = torch.argmax(next_token_logits, dim=-1, keepdim=True)  # [1, 1]
+
+                generated = torch.cat([generated, next_token], dim=1)
+                instance_logits = logits
+
+                if next_token.item() == eos_token_id:
+                    break
+
+            final_logits.append(instance_logits)
+            # pad to max length
+        max_T = max(logits.size(1) for logits in final_logits)
+        padded = []
+        for logits in final_logits:
+            pad_len = max_T - logits.size(1)
+            if pad_len > 0:
+                pad_tensor = torch.zeros((1, pad_len, logits.size(2)), device=logits.device)
+                logits = torch.cat([logits, pad_tensor], dim=1)
+            padded.append(logits)
+
+        final_logits_tensor = torch.cat(padded, dim=0)  # [N, max_T, vocab]
+        final_logits_softmax = torch.softmax(final_logits_tensor, dim=-1)
+        _, topi = final_logits_softmax.topk(1, dim=-1)
+        model.train(prev_training)
+        return topi.squeeze(-1)  # [N, max_T]
+        
+    def run_inference_beam(self, model, vis_embeds, max_len, beam_size):
         prev_training = model.training
         model.eval()
         final_ids = []
@@ -379,7 +433,7 @@ class TransformerPureDetector(nn.Module):
                         beam_output_wo_spec = torch.full((0, max_len), self.criterion.lang_model.config.pad_token_id, dtype=torch.long, device=text_per_image.device)
                         result.recs = beam_output_wo_spec
                     else:        
-                        result.recs = self.run_inference_w_BART(self.criterion.lang_model, text_per_image, max_len=max_len, beam_size=self.beam_size) # [N, T, Lv]     
+                        result.recs = self.run_inference_w_BART(self.criterion.lang_model, text_per_image, max_len=max_len, method=self.inference_method, beam_size=self.beam_size) # [N, T, Lv]     
                     results.append(result)
             else:
                 for scores_per_image, labels_per_image, ctrl_point_per_image, text_per_image, image_size in zip(
@@ -405,7 +459,7 @@ class TransformerPureDetector(nn.Module):
                         beam_output_wo_spec = torch.full((0, max_len), self.criterion.lang_model.config.pad_token_id, dtype=torch.long, device=text_per_image.device)
                         result.recs = beam_output_wo_spec
                     else:        
-                        result.recs = self.run_inference_w_BART(self.criterion.lang_model, text_per_image, max_len=max_len, beam_size=self.beam_size) # [N, T, Lv]     
+                        result.recs = self.run_inference_w_BART(self.criterion.lang_model, text_per_image, max_len=max_len, method=self.inference_method, beam_size=self.beam_size) # [N, T, Lv]     
 
                     results.append(result)
         return results
