@@ -536,7 +536,7 @@ class TextEvaluator():
                     "gt_words": data["gtTrans"],
                     "det_words": data["detTrans"],
                     "matches": data["pairs"]
-                    }         
+                    }
             detections_path = os.path.join(self._output_dir, "detections.json")
             with open(detections_path, "w") as f:
                 json.dump(clean_detections, f, indent=4)
@@ -557,7 +557,6 @@ class TextEvaluator():
         with open(metrics_path, "w") as f:
             json.dump(self._results, f, indent=4)
 
-        
         return copy.deepcopy(self._results)
 
 

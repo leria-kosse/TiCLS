@@ -139,7 +139,7 @@ class TransformerPureDetector(nn.Module):
             "loss_texts": loss_cfg.POINT_TEXT_WEIGHT,
             "loss_ctrl_points": loss_cfg.POINT_COORD_WEIGHT,
             "loss_bd_points": loss_cfg.BOUNDARY_WEIGHT,
-            'loss_plm': loss_cfg.POINT_LM_WEIGHT 
+            'loss_plm': loss_cfg.POINT_LM_WEIGHT
             # 'loss_infonce':loss_cfg.POINT_TEXT_WEIGHT
         }
 
@@ -300,7 +300,7 @@ class TransformerPureDetector(nn.Module):
         _, topi = final_logits_softmax.topk(1, dim=-1)
         model.train(prev_training)
         return topi.squeeze(-1)  # [N, max_T]
-        
+
     def run_inference_beam(self, model, vis_embeds, max_len, beam_size):
         prev_training = model.training
         model.eval()
@@ -321,13 +321,12 @@ class TransformerPureDetector(nn.Module):
             # getting top beam_size characters and building a grid of character sequences
             topk_scores, topk_ids = log_probs.topk(beam_size, dim=-1) # [1, beam_size]
             generated = torch.cat([generated.expand(beam_size, 1), topk_ids.view(beam_size, 1)], dim=1) # [beam_size, 2]
-            beam_scores = topk_scores.view(beam_size) 
+            beam_scores = topk_scores.view(beam_size)
 
             encoder_hidden_beams = encoder_hidden.expand(beam_size, -1, -1) # [beam_size, L, D]
 
             for _ in range(max_len - 1):
-                
-                #all leaft/terminal states
+                #all left/terminal states
                 if (generated[:, -1] == eos_token_id).all():
                     break
 
@@ -340,7 +339,7 @@ class TransformerPureDetector(nn.Module):
                     next_log_probs[is_finished] = -1e9
                     next_log_probs[is_finished, eos_token_id] = 0
 
-                # Flatten to 1D and select the top beam_size candidates 
+                # Flatten to 1D and select the top beam_size candidates
                 full_scores = beam_scores.unsqueeze(1) + next_log_probs  # [beam_size, vocab_size]
                 topk_scores, topk_indices = full_scores.view(-1).topk(beam_size)
 
@@ -397,7 +396,14 @@ class TransformerPureDetector(nn.Module):
 
         return new_targets
 
-    def inference(self, ctrl_point_cls, ctrl_point_coord, ctrl_point_text, bd_points, image_sizes):
+    def inference(
+            self,
+            ctrl_point_cls,
+            ctrl_point_coord,
+            ctrl_point_text,
+            bd_points,
+            image_sizes
+    ):
         assert len(ctrl_point_cls) == len(image_sizes)
         results = []
 
@@ -415,8 +421,8 @@ class TransformerPureDetector(nn.Module):
                     labels_per_image = labels_per_image[selector]
                     ctrl_point_per_image = ctrl_point_per_image[selector]
                     bd = bd[selector]
-                    
-                    # Updated with fully utilizing BART 
+
+                    # Updated with fully utilizing BART
                     text_per_image = text_per_image[selector]
                     result = Instances(image_size)
                     result.scores = scores_per_image
@@ -428,13 +434,13 @@ class TransformerPureDetector(nn.Module):
                     bd[..., 0::2] *= image_size[1]
                     bd[..., 1::2] *= image_size[0]
                     result.bd = bd
-                    
+
                     if text_per_image.size(0) == 0:
                         print("WARNING: No text predictions for this image, assigning empty result.") 
                         beam_output_wo_spec = torch.full((0, max_len), self.criterion.lang_model.config.pad_token_id, dtype=torch.long, device=text_per_image.device)
                         result.recs = beam_output_wo_spec
-                    else:        
-                        result.recs = self.run_inference_w_BART(self.criterion.lang_model, text_per_image, max_len=max_len, method=self.inference_method, beam_size=self.beam_size) # [N, T, Lv]     
+                    else:
+                        result.recs = self.run_inference_w_BART(self.criterion.lang_model, text_per_image, max_len=max_len, method=self.inference_method, beam_size=self.beam_size) # [N, T, Lv]
                     results.append(result)
             else:
                 for scores_per_image, labels_per_image, ctrl_point_per_image, text_per_image, image_size in zip(
@@ -454,13 +460,13 @@ class TransformerPureDetector(nn.Module):
                     ctrl_point_per_image[..., 1] *= image_size[0]
                     result.ctrl_points = ctrl_point_per_image.flatten(1)
                     result.bd = [None] * len(scores_per_image)
-                    
+
                     if text_per_image.size(0) == 0:
-                        print("WARNING: No text predictions for this image, assigning empty result.") 
+                        print("WARNING: No text predictions for this image, assigning empty result.")
                         beam_output_wo_spec = torch.full((0, max_len), self.criterion.lang_model.config.pad_token_id, dtype=torch.long, device=text_per_image.device)
                         result.recs = beam_output_wo_spec
-                    else:        
-                        result.recs = self.run_inference_w_BART(self.criterion.lang_model, text_per_image, max_len=max_len, method=self.inference_method, beam_size=self.beam_size) # [N, T, Lv]     
+                    else:
+                        result.recs = self.run_inference_w_BART(self.criterion.lang_model, text_per_image, max_len=max_len, method=self.inference_method, beam_size=self.beam_size) # [N, T, Lv]
 
                     results.append(result)
         return results
