@@ -162,7 +162,7 @@ class TextEvaluator():
         base_anno = os.path.join(Path(__file__).parent,'../../datasets/annotations') # Refer to REPO/datasets
         annotations_path = os.path.join(base_anno, "test")
         if "totaltext" in self.dataset_name:
-           if self.lexicon_type != None and self.lexicon_type !=0:
+           if self.lexicon_type != None:
                 lexicon_path =  os.path.join(annotations_path, 'totaltext/tt_lexicon.txt')
                 lexicon_fid=open(lexicon_path, 'r')
                 pair_list = open(os.path.join(annotations_path, 'totaltext/tt_pair_list.txt'), 'r')
@@ -178,7 +178,7 @@ class TextEvaluator():
                     line=line.strip()
                     lexicon.append(line)
         elif "ctw1500" in self.dataset_name:
-            if self.lexicon_type != None and self.lexicon_type !=0:
+            if self.lexicon_type != None:
                 lexicon_path = os.path.join(annotations_path, 'ctw1500/weak_voc_new.txt')
                 lexicon_fid=open(lexicon_path, 'r')
                 pair_list = open(os.path.join(annotations_path, 'ctw1500/weak_voc_pair_list.txt'), 'r')
@@ -223,7 +223,7 @@ class TextEvaluator():
                     line=line.strip()
                     lexicon.append(line)
         elif "inversetext" in self.dataset_name:
-            if self.lexicon_type != None and self.lexicon_type !=0:
+            if self.lexicon_type != None:
                 lexicon_path =  os.path.join(annotations_path, 'inversetext/inversetext_lexicon.txt')
                 lexicon_fid=open(lexicon_path, 'r')
                 pair_list = open(os.path.join(annotations_path, 'inversetext/inversetext_pair_list.txt'), 'r')
@@ -390,7 +390,7 @@ class TextEvaluator():
                 else:
                     outstr = outstr + ',####' + rec
                 fout.writelines(outstr + '\n')   
-                if self.lexicon_type is None or self.lexicon_type == 0:
+                if self.lexicon_type is None:
                     rec_full = rec
                 else:
                     match_word, match_dist = find_match_word(rec, pairs, lexicon)
@@ -521,7 +521,7 @@ class TextEvaluator():
         result_path, result_path_full = self.sort_detection(temp_dir)
         text_result = self.evaluate_with_official_code(result_path, self._text_eval_gt_path) # None 
         text_result["e2e_method"] = "None-" + text_result["e2e_method"]
-        dict_lexicon = {"0": "None", "1": "Generic", "2": "Weak", "3": "Strong"}
+        dict_lexicon = {"1": "Generic", "2": "Weak", "3": "Strong"}
         text_result_full = self.evaluate_with_official_code(result_path_full, self._text_eval_gt_path) # with lexicon
         text_result_full["e2e_method"] = dict_lexicon[str(self.lexicon_type)] + "-" + text_result_full["e2e_method"]
         if "per_sample" in text_result_full:
