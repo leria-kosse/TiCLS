@@ -280,9 +280,11 @@ class TextEvaluator():
                 out = output_file + 'res_img_' + str(int(i.split('/')[-1].split('.')[0])) + '.txt'
                 out_full = output_file_full + 'res_img_' + str(int(i.split('/')[-1].split('.')[0])) + '.txt'
                 if self.lexicon_type==3:
-                    lexicon_path =  annotations_path  + '/ic15/new_strong_lexicon/new_voc_img_' + str(int(i.split('/')[-1].split('.')[0])) + '.txt'
+                    img_idx = str(int(i.split('/')[-1].split('.')[0]))
+                    lexicon_path = os.path.join(annotations_path, 'ic15', 'new_strong_lexicon', 'new_voc_img_') + img_idx + '.txt'
                     lexicon_fid=open(lexicon_path, 'r')
-                    pair_list = open(annotations_path + '/ic15/new_strong_lexicon/pair_voc_img_' + str(int(i.split('/')[-1].split('.')[0])) + '.txt')
+                    pair_path = os.path.join(annotations_path, 'ic15', 'new_strong_lexicon', 'pair_voc_img_') + img_idx + '.txt'
+                    pair_list = open(pair_path, 'r')
                     pairs = dict()
                     for line in pair_list.readlines():
                         line=line.strip()
@@ -534,7 +536,7 @@ class TextEvaluator():
                     "gt_words": data["gtTrans"],
                     "det_words": data["detTrans"],
                     "matches": data["pairs"]
-                    }                  
+                    }         
             detections_path = os.path.join(self._output_dir, "detections.json")
             with open(detections_path, "w") as f:
                 json.dump(clean_detections, f, indent=4)
