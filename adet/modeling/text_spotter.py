@@ -121,8 +121,7 @@ class TransformerPureDetector(nn.Module):
             self.min_size_test = cfg.INPUT.MIN_SIZE_TEST
             self.max_size_test = cfg.INPUT.MAX_SIZE_TEST
 
-        self.inference_method = cfg.TEST.INFERENCE_METHOD
-        self.beam_size = cfg.MODEL.TRANSFORMER.BEAM_SIZE
+        [self.inference_fun, self.inference_kwargs] = self._get_inferencer(cfg)
 
         d2_backbone = MaskedBackbone(cfg)
         backbone = Joiner(
@@ -190,6 +189,20 @@ class TransformerPureDetector(nn.Module):
         self.normalizer = lambda x: (x - pixel_mean) / pixel_std
         self.to(self.device)
 
+    def _get_inferencer(self,cfg):
+        """
+        Extract the inference method and parameters from the configuration argument
+        """
+        if cfg.TEST.INFERENCE.METHOD == "greedy":
+           inference_fun = self.run_inference_greedy
+           inference_kwargs = {}
+        elif cfg.TEST.INFERENCE.METHOD == "beam":
+            inference_fun = self.run_inference_beam
+            inference_kwargs = { 'beam_size': cfg.TEST.INFERENCE.BEAM.SIZE }
+
+        return inference_fun, inference_kwargs
+
+
     def preprocess_image(self, batched_inputs):
         """
         Normalize, pad and batch the input images.
@@ -247,11 +260,6 @@ class TransformerPureDetector(nn.Module):
 
             return processed_results
 
-    def run_inference_w_BART(self, model, vis_embeds, max_len=27, method="greedy", beam_size=3):
-        if method == "greedy":
-            return self.run_inference_greedy(model, vis_embeds, max_len)
-        else: #beam
-            return self.run_inference_beam(model, vis_embeds, max_len, beam_size)
 
     def run_inference_greedy(self, model, vis_embeds, max_len):
         prev_training = model.training
@@ -434,7 +442,7 @@ class TransformerPureDetector(nn.Module):
                         beam_output_wo_spec = torch.full((0, max_len), self.criterion.lang_model.config.pad_token_id, dtype=torch.long, device=text_per_image.device)
                         result.recs = beam_output_wo_spec
                     else:        
-                        result.recs = self.run_inference_w_BART(self.criterion.lang_model, text_per_image, max_len=max_len, method=self.inference_method, beam_size=self.beam_size) # [N, T, Lv]     
+                        result.recs = self.inference_fun(self.criterion.lang_model, text_per_image, max_len=max_len, **(self.inference_kwargs)) # [N, T, Lv]
                     results.append(result)
             else:
                 for scores_per_image, labels_per_image, ctrl_point_per_image, text_per_image, image_size in zip(
@@ -460,7 +468,7 @@ class TransformerPureDetector(nn.Module):
                         beam_output_wo_spec = torch.full((0, max_len), self.criterion.lang_model.config.pad_token_id, dtype=torch.long, device=text_per_image.device)
                         result.recs = beam_output_wo_spec
                     else:        
-                        result.recs = self.run_inference_w_BART(self.criterion.lang_model, text_per_image, max_len=max_len, method=self.inference_method, beam_size=self.beam_size) # [N, T, Lv]     
+                        result.recs = self.inference_fun(self.criterion.lang_model, text_per_image, max_len=max_len, **(self.inference_kwargs)) # [N, T, Lv]
 
                     results.append(result)
         return results
