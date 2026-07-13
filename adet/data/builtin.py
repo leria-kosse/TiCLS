@@ -26,7 +26,7 @@ _PREDEFINED_SPLITS_TEXT = {
     "totaltext_train": (os.path.join(image_root,"totaltext/train"),
                         os.path.join(token_json_dir,"train/totaltext_train_96voc_bart_base.json")),
     "totaltext_val":   (os.path.join(image_root,"totaltext/test"),
-                        os.path.join(token_json_dir,"totaltext_test.json")),
+                        os.path.join(token_json_dir,"train/totaltext_test.json")),
     "syntext1_train":  (os.path.join(image_root,"syntext1/images/syntext_word_eng"),
                         os.path.join(token_json_dir,"train/syntext1_train_96voc_bart_base.json")),
     "syntext2_train":  (os.path.join(image_root,"syntext2/images/emcs_imgs"),
@@ -41,9 +41,9 @@ _PREDEFINED_SPLITS_TEXT = {
                              os.path.join(token_json_dir,"train/mlt2017_train_bart_base.json")),
     "textocr_train":   (os.path.join(image_root,"textocr/train"),
                         os.path.join(token_json_dir,"train/text_ocr_1_bart_base.json")),
-    "ctw1500_word_poly_train": (os.path.join(image_root,"ctw1500/ctw1500/train"),
+    "ctw1500_word_poly_train": (os.path.join(image_root,"ctw1500/train_images"),
                                 os.path.join(token_json_dir,"train/ctw_train_bart_base.json")),
-    "ctw1500_word_poly_test": (os.path.join(image_root,"ctw1500/ctw1500/test_images"),
+    "ctw1500_word_poly_test": (os.path.join(image_root,"ctw1500/test_images"),
                                os.path.join(token_json_dir,"train/ctw_test_bart_base.json")),
 
 }
