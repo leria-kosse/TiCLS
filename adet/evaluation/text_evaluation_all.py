@@ -529,12 +529,14 @@ class TextEvaluator():
         if "per_sample" in text_result_full:
             clean_detections={}
             for img_name, data in text_result_full["per_sample"].items():
+                raw_words = text_result["per_sample"][img_name]["detTrans"]
                 clean_detections[img_name]={
                     "precision": data["precision"],
                     "recall": data["recall"],
                     "hmean": data["hmean"],
                     "gt_words": data["gtTrans"],
                     "det_words": data["detTrans"],
+                    "raw_words": raw_words,
                     "matches": data["pairs"]
                     }
             detections_path = os.path.join(self._output_dir, "detections.json")
