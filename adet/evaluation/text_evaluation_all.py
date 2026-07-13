@@ -398,10 +398,10 @@ class TextEvaluator():
                     match_word, match_dist = find_match_word(rec, pairs, lexicon)
                     # if match_dist < 1.5:
                     if "ctw1500" in self.dataset_name:
-                        # edit_th = 0.3
-                        # match_dist = float(match_dist/len(match_word))
+                         edit_th = 0.3
+                         match_dist = float(match_dist/len(match_word))
                         # print(match_dist,edit_th,'match_dist,edit_th')
-                        edit_th = 3.5
+                        # edit_th = 3.5
                         # print(match_dist,edit_th,'match_dist,edit_th')
                     else:
                         edit_th = self.edit_th_default

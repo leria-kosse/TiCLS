@@ -392,6 +392,7 @@ def evaluate_method(gtFilePath, submFilePath, evaluationParams):
                                 detCorrect += (1 if correct else 0)
                                 if correct:
                                     detMatchedNums.append(detNum)
+                                pairs.append({'gt':gtNum, 'det':detNum, 'correct':correct})
                 
                 for gtNum in range(len(gtPols)):
                     for detNum in range(len(detPols)):
@@ -437,6 +438,7 @@ def evaluate_method(gtFilePath, submFilePath, evaluationParams):
                                         'precision':precision,
                                         'recall':recall,
                                         'hmean':hmean,
+                                        'pairs':pairs,
                                         'iouMat':[] if len(detPols)>100 else iouMat.tolist(),
                                         'gtPolPoints':gtPolPoints,
                                         'detPolPoints':detPolPoints,
