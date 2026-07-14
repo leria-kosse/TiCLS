@@ -32,5 +32,10 @@ SOLVER:
 
 TEST:
   EVAL_PERIOD: 1000
+  ## 1 - Full (for totaltext)
+  LEXICON:
+    TYPE: 1
+    EDIT_DISTANCE_THRESHOLD: 2.0
+    EDIT_DISTANCE_NORMALIZED: False
 
 OUTPUT_DIR: "outputs/finetune-totaltext/"

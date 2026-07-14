@@ -59,8 +59,9 @@ class TextEvaluator():
         self.dataset_name = dataset_name
         self.submit = False
         # use dataset_name to decide eval_gt_path
-        self.lexicon_type = cfg.TEST.LEXICON_TYPE
-        self.edit_th_default = cfg.TEST.EDIT_DISTANCE_THRESHOLD
+        self.lexicon_type = cfg.TEST.LEXICON.TYPE
+        self.edit_th_default = cfg.TEST.LEXICON.EDIT_DISTANCE_THRESHOLD
+        self.edit_distance_normalized = cfg.TEST.LEXICON.EDIT_DISTANCE_NORMALIZED
         # use dataset_name to decide eval_gt_path
         base_anno = os.path.join(Path(__file__).parent, '../../datasets/annotations')  # Refer to REPO/datasets
         annotations_path = os.path.join(base_anno, "test")
@@ -396,17 +397,11 @@ class TextEvaluator():
                     rec_full = rec
                 else:
                     match_word, match_dist = find_match_word(rec, pairs, lexicon)
-                    # if match_dist < 1.5:
-                    if "ctw1500" in self.dataset_name:
-                         edit_th = self.edit_th_default
+                    # if edit distance has to be normalized
+                    if self.edit_distance_normalize:
                          match_dist = float(match_dist/len(match_word))
-                        # print(match_dist,edit_th,'match_dist,edit_th')
-                        # edit_th = 3.5
-                        # print(match_dist,edit_th,'match_dist,edit_th')
-                    else:
-                        edit_th = self.edit_th_default
+                    edit_th = self.edit_th_default
 
-                    # if match_dist < 3.5 :
                     if match_dist < edit_th:
 
                         rec_full = match_word

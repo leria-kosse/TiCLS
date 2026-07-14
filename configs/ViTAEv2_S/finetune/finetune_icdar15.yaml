@@ -42,6 +42,9 @@ SOLVER:
 TEST:
   EVAL_PERIOD: 1000
   # # 1 - Generic, 2 - Weak, 3 - Strong (for icdar2015)
-  LEXICON_TYPE: 3
+  LEXICON:
+    TYPE: 3
+    EDIT_DISTANCE_THRESHOLD: 2.0
+    EDIT_DISTANCE_NORMALIZED: False
 
 OUTPUT_DIR: "outputs/finetune-ic15/"

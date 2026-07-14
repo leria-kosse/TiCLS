@@ -37,6 +37,10 @@ SOLVER:
 
 TEST:
   EVAL_PERIOD: 10000
-  LEXICON_TYPE: 1
+  ## 1 - Full (for CTW)
+  LEXICON:
+    TYPE: 1
+    EDIT_DISTANCE_THRESHOLD: 0.3
+    EDIT_DISTANCE_NORMALIZED: True
 
 OUTPUT_DIR: "outputs/finetune-ctw1500/"

@@ -119,10 +119,15 @@ _C.SOLVER.LR_LINEAR_PROJ_NAMES = []
 _C.SOLVER.LR_LINEAR_PROJ_MULT = 0.1
 _C.SOLVER.DDP_FIND_UNUSED_PARAMETERS = False
 
-# 1 - Generic, 2 - Weak, 3 - Strong (for icdar2015)
-# 1 - Full lexicon (for totaltext)
-_C.TEST.LEXICON_TYPE = 1
-_C.TEST.EDIT_DISTANCE_THRESHOLD = 1.5
+# ---------------------------------------------------------------------------- #
+# Lexicon Options
+# ---------------------------------------------------------------------------- #
+# 1 - Generic, 2 - Weak, 3 - Strong (for ICDAR2015)
+# 1 - Full lexicon (for TotalText and CTW)
+_C.TEST.LEXICON = CN()
+_C.TEST.LEXICON.TYPE = 1
+_C.TEST.LEXICON.EDIT_DISTANCE_THRESHOLD = 1.5
+_C.TEST.LEXICON.EDIT_DISTANCE_NORMALIZED = False
 
 _C.TEST.INFERENCE = CN()
 _C.TEST.INFERENCE.METHOD = "greedy"
