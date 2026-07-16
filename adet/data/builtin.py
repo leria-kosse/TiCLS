@@ -25,7 +25,7 @@ _PREDEFINED_SPLITS_TEXT = {
     # datasets with bezier annotations
     "totaltext_train": (os.path.join(image_root,"totaltext/train"),
                         os.path.join(token_json_dir,"train/totaltext_train_96voc_bart_base.json")),
-    "totaltext_val":   (os.path.join(image_root,"totaltext/test"),
+    "totaltext_test":   (os.path.join(image_root,"totaltext/test"),
                         os.path.join(token_json_dir,"train/totaltext_test.json")),
     "syntext1_train":  (os.path.join(image_root,"syntext1/images/syntext_word_eng"),
                         os.path.join(token_json_dir,"train/syntext1_train_96voc_bart_base.json")),
