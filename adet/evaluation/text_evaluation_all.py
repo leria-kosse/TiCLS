@@ -242,16 +242,15 @@ class TextEvaluator():
 
         def find_match_word(rec_str, pairs, lexicon=None):
             rec_str = rec_str.upper()
-            dist_min = 100
-            dist_min_pre = 100
-            match_word = ''
-            match_dist = 100
+            dist_min = None
+            match_word = None
+            match_dist = None
             for word in lexicon:
                 word = word.upper()
                 ed = editdistance.eval(rec_str, word)
                 length_dist = abs(len(word) - len(rec_str))
                 dist = ed
-                if dist<dist_min:
+                if dist_min is None or dist<dist_min:
                     dist_min = dist
                     match_word = pairs[word]
                     match_dist = dist
@@ -399,7 +398,8 @@ class TextEvaluator():
                     match_word, match_dist = find_match_word(rec, pairs, lexicon)
                     # if edit distance has to be normalized
                     if self.edit_distance_normalized:
-                         match_dist = float(match_dist/len(match_word))
+                        word_len = len(match_word) if len(match_word) > 0 else 1
+                        match_dist = float(match_dist/word_len)
 
                     if match_dist < self.edit_distance_threshold:
 
