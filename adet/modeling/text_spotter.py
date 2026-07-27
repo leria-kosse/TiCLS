@@ -2,6 +2,8 @@ from typing import List
 import numpy as np
 import torch
 from torch import nn
+import os
+import json
 import torch.nn.functional as F
 from detectron2.modeling.meta_arch.build import META_ARCH_REGISTRY
 from detectron2.modeling import build_backbone
@@ -318,6 +320,10 @@ class TransformerPureDetector(nn.Module):
         bos_token_id = model.config.decoder_start_token_id
         eos_token_id = model.config.eos_token_id
 
+        #test set initialisation
+        if not hasattr(self, 'beam_investigation_data'):
+            self.beam_investigation_data = []
+        
         for i in range(num_inst):
             encoder_hidden = vis_embeds[i].unsqueeze(0)  # [1, L, D], where L=25 points, D=768 (linguistic decoder hidden size)
             generated = torch.full((1, 1), bos_token_id, dtype=torch.long, device=vis_embeds.device) # shape [1, 1]: one sequence, one token
@@ -362,6 +368,25 @@ class TransformerPureDetector(nn.Module):
             best_idx = beam_scores.argmax()
             best_seq = generated[best_idx, 1:]
             final_ids.append(best_seq)
+
+
+            #investigation logic
+            instance_beams = []
+            for b in range(beam_size):
+                candidate = self.criterion.lang_tokenizer.decode(
+                    generated[b, 1:], skip_special_tokens=True)
+                instance_beams.append({
+                    "text": candidate,
+                    "score": float(beam_scores[b].item()),
+                    "is_chosen": best_seq
+                })
+
+            self.beam_investigation_data.append({
+                "word_index": i,
+                "beams": instance_beams
+                })
+        with open("beam_investigation.json", "w") as f:
+            json.dump(self.beam_investigation_data, f, indent=4)
 
         # pad to max length
         max_T = max(id.size(0) for id in final_ids)

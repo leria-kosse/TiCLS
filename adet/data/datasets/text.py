@@ -140,7 +140,7 @@ Category ids in annotations are not in [1, #categories]! We'll apply a mapping f
             json_file
         )
 
-    imgs_anns = list(zip(imgs, anns))
+    imgs_anns = list(zip(imgs, anns))[:20]
 
     logger.info("Loaded {} images in COCO format from {}".format(len(imgs_anns), json_file))
 
