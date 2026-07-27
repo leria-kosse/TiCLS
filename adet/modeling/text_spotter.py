@@ -376,13 +376,12 @@ class TransformerPureDetector(nn.Module):
                 candidate = self.criterion.lang_tokenizer.decode(
                     generated[b, 1:], skip_special_tokens=True)
                 instance_beams.append({
-                    "text": candidate,
+                    "text": str(candidate),
                     "score": float(beam_scores[b].item()),
-                    "is_chosen": best_seq
                 })
 
             self.beam_investigation_data.append({
-                "word_index": i,
+                "word_index": int(i),
                 "beams": instance_beams
                 })
         with open("beam_investigation.json", "w") as f:
