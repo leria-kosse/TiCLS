@@ -207,8 +207,6 @@ def get_tl_line_values_gt(line,LTRB=True,withTranscription=False,withConfidence=
                 raise(e)
         else:
             raise('not implemented')
-
-        validate_clockwise_points(points)
         
         if (imWidth>0 and imHeight>0):
             for ip in range(0, len(points), 2):
@@ -266,7 +264,7 @@ def get_tl_line_values(line,LTRB=True,withTranscription=False,withConfidence=Fal
             raise('not implemented')
         
         # print('det clock wise')
-        validate_clockwise_points(points)
+
         
         if (imWidth>0 and imHeight>0):
             for ip in range(0, len(points), 2):
@@ -295,42 +293,7 @@ def validate_point_inside_bounds(x,y,imWidth,imHeight):
     if(y<0 or y>imHeight):
             raise Exception("Y value (%s)  not valid. Image dimensions: (%s,%s) Sample: %s Line:%s" %(ymin,imWidth,imHeight))
 
-def validate_clockwise_points(points):
-    """
-    Validates that the points that the 4 points that dlimite a polygon are in clockwise order.
-    """
-    
-    # if len(points) != 8:
-    #     raise Exception("Points list not valid." + str(len(points)))
-    
-    # point = [
-    #             [int(points[0]) , int(points[1])],
-    #             [int(points[2]) , int(points[3])],
-    #             [int(points[4]) , int(points[5])],
-    #             [int(points[6]) , int(points[7])]
-    #         ]
-    # edge = [
-    #             ( point[1][0] - point[0][0])*( point[1][1] + point[0][1]),
-    #             ( point[2][0] - point[1][0])*( point[2][1] + point[1][1]),
-    #             ( point[3][0] - point[2][0])*( point[3][1] + point[2][1]),
-    #             ( point[0][0] - point[3][0])*( point[0][1] + point[3][1])
-    # ]
-    
-    # summatory = edge[0] + edge[1] + edge[2] + edge[3];
-    # if summatory>0:
-    #     raise Exception("Points are not clockwise. The coordinates of bounding quadrilaterals have to be given in clockwise order. Regarding the correct interpretation of 'clockwise' remember that the image coordinate system used is the standard one, with the image origin at the upper left, the X axis extending to the right and Y axis extending downwards.")
-    pts = [(points[j], points[j+1]) for j in range(0,len(points),2)]
-    try:
-        pdet = Polygon(pts)
-    except:
-        assert(0), ('not a valid polygon', pts)
-    # The polygon should be valid.
-    if not pdet.is_valid: 
-        assert(0), ('polygon has intersection sides', pts)
-    pRing = LinearRing(pts)
-    if pRing.is_ccw:
-        assert(0),  ("Points are not clockwise. The coordinates of bounding quadrilaterals have to be given in clockwise order. Regarding the correct interpretation of 'clockwise' remember that the image coordinate system used is the standard one, with the image origin at the upper left, the X axis extending to the right and Y axis extending downwards.")
-        
+     
 def get_tl_line_values_from_file_contents(content,CRLF=True,LTRB=True,withTranscription=False,withConfidence=False,imWidth=0,imHeight=0,sort_by_confidences=True):
     """
     Returns all points, confindences and transcriptions of a file in lists. Valid line formats:

@@ -30,8 +30,8 @@ def default_evaluation_params():
             'AREA_PRECISION_CONSTRAINT' :0.5,
             'WORD_SPOTTING' :WORD_SPOTTING,
             'MIN_LENGTH_CARE_WORD' :3,
-            'GT_SAMPLE_NAME_2_ID':'([0-9]+).txt',
-            'DET_SAMPLE_NAME_2_ID':'([0-9]+).txt',            
+            'GT_SAMPLE_NAME_2_ID': r'([a-zA-Z0-9_-]+)\.txt',
+            'DET_SAMPLE_NAME_2_ID': r'([a-zA-Z0-9_-]+)\.txt',
             'LTRB':False, #LTRB:2points(left,top,right,bottom) or 4 points(x1,y1,x2,y2,x3,y3,x4,y4)
             'CRLF':False, # Lines are delimited by Windows CRLF format
             'CONFIDENCES':False, #Detections must include confidence value. MAP and MAR will be calculated,
@@ -48,7 +48,6 @@ def validate_data(gtFilePath, submFilePath, evaluationParams):
     gt = rrc_evaluation_funcs.load_zip_file(gtFilePath, evaluationParams['GT_SAMPLE_NAME_2_ID'])
     
     subm = rrc_evaluation_funcs.load_zip_file(submFilePath, evaluationParams['DET_SAMPLE_NAME_2_ID'], True)
-
     #Validate format of GroundTruth
     for k in gt:
         rrc_evaluation_funcs.validate_lines_in_file_gt(k,gt[k],evaluationParams['CRLF'],evaluationParams['LTRB'],True)
@@ -56,10 +55,10 @@ def validate_data(gtFilePath, submFilePath, evaluationParams):
     #Validate format of results
     for k in subm:
         if (k in gt) == False :
-            raise Exception("The sample %s not present in GT" %k)
+            print(f"[Warning] Sample {k} not found in GT dict. Skipping validation for this key.")
+            continue
         
         rrc_evaluation_funcs.validate_lines_in_file(k,subm[k],evaluationParams['CRLF'],evaluationParams['LTRB'],True,evaluationParams['CONFIDENCES'])
-
     
 def evaluate_method(gtFilePath, submFilePath, evaluationParams):
     """

@@ -74,6 +74,9 @@ class TextEvaluator():
         elif "ic15" in dataset_name:
             self._text_eval_gt_path = os.path.join(annotations_path, "gt_icdar2015.zip")
             self._word_spotting = False
+        elif "hiertext" in dataset_name:
+            self._text_eval_gt_path = os.path.join(base_anno, "gt_hiertext.zip")
+            self._word_spotting = False
         else:
             self._text_eval_gt_path = ""
 
@@ -130,7 +133,7 @@ class TextEvaluator():
         for line in fres:
             line = line.strip()
             s = line.split(': ')
-            filename = '{:07d}.txt'.format(int(s[0]))
+            filename = f"{s[0]}.txt"
             ptr = s[1].split(',####')
             score = float(ptr[0].split(',')[-1])
             cors = ','.join(ptr[0].split(',')[:-1])
@@ -223,6 +226,9 @@ class TextEvaluator():
                 for line in lexicon_fid.readlines():
                     line=line.strip()
                     lexicon.append(line)
+        elif "hiertext" or "ort" in self.dataset_name:
+            pairs = {}
+            lexicon = []
         elif "inversetext" in self.dataset_name:
             if self.lexicon_type != None:
                 lexicon_path =  os.path.join(annotations_path, 'inversetext/inversetext_lexicon.txt')
@@ -312,6 +318,10 @@ class TextEvaluator():
 
                 try:
                     pgt = Polygon(pts)
+                    if not pgt.is_valid:
+                        pgt = pgt.buffer(0)
+                        if pgt.is_empty:
+                            continue
                 except Exception as e:
                     print(e); print('Invalid detection in {} line {} -> drop'.format(i, iline))
                     continue
@@ -518,27 +528,35 @@ class TextEvaluator():
         text_result = self.evaluate_with_official_code(result_path, self._text_eval_gt_path) # None 
         text_result["e2e_method"] = "None-" + text_result["e2e_method"]
         dict_lexicon = {"1": "Generic", "2": "Weak", "3": "Strong"}
-        text_result_full = self.evaluate_with_official_code(result_path_full, self._text_eval_gt_path) # with lexicon
-        text_result_full["e2e_method"] = dict_lexicon[str(self.lexicon_type)] + "-" + text_result_full["e2e_method"]
+        if self.lexicon_type is not None and str(self.lexicon_type) in dict_lexicon:
+            text_result_full = self.evaluate_with_official_code(result_path_full, self._text_eval_gt_path)
+            lexicon_prefix = dict_lexicon[str(self.lexicon_type)]
+        else:
+            text_result_full = text_result
+
+        text_result_full["e2e_method"] = text_result_full.get("e2e_method", "e2e")
+
         if "per_sample" in text_result_full:
-            clean_detections={}
+            clean_detections = {}
             for img_name, data in text_result_full["per_sample"].items():
-                raw_words = text_result["per_sample"][img_name]["detTrans"]
-                clean_detections[img_name]={
-                    "precision": data["precision"],
-                    "recall": data["recall"],
-                    "hmean": data["hmean"],
-                    "gt_words": data["gtTrans"],
-                    "det_words": data["detTrans"],
+                raw_words = text_result.get("per_sample", {}).get(img_name, {}).get("detTrans", [])
+                clean_detections[img_name] = {
+                    "precision": data.get("precision", 0.0),
+                    "recall": data.get("recall", 0.0),
+                    "hmean": data.get("hmean", 0.0),
+                    "gt_words": data.get("gtTrans", []),
+                    "det_words": data.get("detTrans", []),
                     "raw_words": raw_words,
-                    "matches": data["pairs"]
-                    }
+                    "matches": data.get("pairs", [])
+                }
+
             detections_path = os.path.join(self._output_dir, "detections.json")
             with open(detections_path, "w") as f:
                 json.dump(clean_detections, f, indent=4)
+
         os.remove(result_path)
         os.remove(result_path_full)
-        # parse
+
         template = "(\S+): (\S+): (\S+), (\S+): (\S+), (\S+): (\S+)"
         result = text_result["det_only_method"]
         groups = re.match(template, result).groups()
@@ -557,7 +575,11 @@ class TextEvaluator():
 
 
     def instances_to_coco_json(self, instances, inputs):
-        img_id = inputs["image_id"]
+        if "file_name" in inputs:
+            img_id = os.path.splitext(os.path.basename(inputs["file_name"]))[0]
+        else:
+            img_id = inputs["image_id"]
+
         width = inputs['width']
         height = inputs['height']
         num_instances = len(instances)
@@ -653,4 +675,5 @@ def get_tight_rect(points, start_x, start_y, image_height, image_width, scale):
     py2 = min(max(py2, 1), image_height - 1)
     py3 = min(max(py3, 1), image_height - 1)
     py4 = min(max(py4, 1), image_height - 1)
+
     return [px1, py1, px2, py2, px3, py3, px4, py4]
