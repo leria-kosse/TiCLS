@@ -45,7 +45,16 @@ _PREDEFINED_SPLITS_TEXT = {
                                 os.path.join(token_json_dir,"train/ctw_train_bart_base.json")),
     "ctw1500_word_poly_test": (os.path.join(image_root,"ctw1500/test_images"),
                                os.path.join(token_json_dir,"train/ctw_test_bart_base.json")),
-
+    "hiertext_train": (os.path.join(image_root,"hiertext/train"),
+                               os.path.join(token_json_dir,"hiertext_train.json")),
+     "hiertext_test": (os.path.join(image_root,"hiertext/test"),
+                               os.path.join(token_json_dir,"hiertext_test.json")),
+    "hiertext_validation": (os.path.join(image_root,"hiertext/validation"),
+                               os.path.join(token_json_dir,"hiertext_validation.json")),
+    "ort_val": (os.path.join(image_root,"ort/val"),
+                               os.path.join(token_json_dir,"ort_val.json")),
+    "ort_test": (os.path.join(image_root,"ort/test"),
+                               os.path.join(token_json_dir,"ort_test.json"))
 }
 metadata_text = {
     "thing_classes": ["text"]
