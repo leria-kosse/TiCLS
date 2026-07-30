@@ -20,7 +20,6 @@ MODEL:
 DATASETS:
   TRAIN: ("hiertext_train",)
   TEST: ("hiertext_test",)
-  VALIDATION: ("hiertext_validation",)
 
 INPUT:
   MIN_SIZE_TRAIN: (800, 900, 1000, 1100, 1200, 1300, 1400)
