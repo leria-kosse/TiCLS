@@ -77,7 +77,7 @@ class TextEvaluator():
         elif "hiertext" in dataset_name:
             self._text_eval_gt_path = os.path.join(annotations_path, "gt_hiertext.zip")
             self._word_spotting = False
-         elif "ort" in dataset_name:
+        elif "ort" in dataset_name:
             self._text_eval_gt_path = os.path.join(annotations_path, "gt_ort.zip")
             self._word_spotting = False
         else:
