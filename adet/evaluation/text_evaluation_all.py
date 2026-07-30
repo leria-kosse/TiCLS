@@ -75,7 +75,10 @@ class TextEvaluator():
             self._text_eval_gt_path = os.path.join(annotations_path, "gt_icdar2015.zip")
             self._word_spotting = False
         elif "hiertext" in dataset_name:
-            self._text_eval_gt_path = os.path.join(base_anno, "gt_hiertext.zip")
+            self._text_eval_gt_path = os.path.join(annotations_path, "gt_hiertext.zip")
+            self._word_spotting = False
+         elif "ort" in dataset_name:
+            self._text_eval_gt_path = os.path.join(annotations_path, "gt_ort.zip")
             self._word_spotting = False
         else:
             self._text_eval_gt_path = ""
