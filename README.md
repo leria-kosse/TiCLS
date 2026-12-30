@@ -1,3 +1,28 @@
+# TiCLS with Beam Search
+
+This repository extends [TiCLS](https://arxiv.org/abs/2602.04030) (Jang, Lin, Chiang and Weinman, WACV 2026), a model that detects and reads text in images. This version, by Valeriia Kosse with a lab partner at Grinnell College, adds beam search decoding to the text decoder, as an alternative to greedy decoding. The original code is at [knowledge-computing/TiCLS](https://github.com/knowledge-computing/TiCLS).
+
+## Results
+
+End-to-end F1 on ICDAR 2015:
+
+| Lexicon | TiCLS (published) | With beam search |
+|---|---|---|
+| Strong | 90.1 | **90.3** |
+| Weak | 85.4 | **85.6** |
+| Generic | 81.9 | **82.05** |
+| None | 79.1 | **79.3** |
+
+## What changed
+
+- Beam search is implemented in `adet/modeling/text_spotter.py` as tensorized top-k selection with finished-beam masking.
+- The beam size is set by `TEST.INFERENCE.BEAM.SIZE` in `adet/config/defaults.py`.
+- To turn it on, set `TEST.INFERENCE.METHOD` to `beam` (for example, add `TEST.INFERENCE.METHOD beam` to the command line). The default is still `greedy`.
+
+The rest of this README is from the original project.
+
+---
+
 # TiCLS: Tightly Coupled Language Text Spotter
 
 ## News
